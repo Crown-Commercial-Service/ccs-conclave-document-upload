@@ -3,7 +3,7 @@ git_source(:github) { |repo| "https://github.com/#{repo}.git" }
 
 ruby '3.4.4'
 
-# Bundle edge Rails instead: gem 'rails', github: 'rails/rails'
+# Bundle edge Rails instead: gem 'rails', '>= 8.1.4.1', github: 'rails/rails'
 gem 'rails'
 # Use postgresql as the database for Active Record
 gem 'pg'
@@ -26,19 +26,19 @@ gem 'aws-sdk-ssm'
 gem 'aws-sdk-dynamodb'
 
 # Reduces boot times through caching; required in config/boot.rb
-gem 'bootsnap', require: false
+gem 'bootsnap', '>= 1.25.0', require: false
 
 # File uploader
-gem 'carrierwave', '>= 3.1.2'
+gem 'carrierwave', '>= 3.1.4'
 
 # for S3 storage of files
 gem 'carrierwave-aws', '>= 1.6.1'
 
 # Helps you manage translations
-gem 'i18n-tasks'
+gem 'i18n-tasks', '>= 1.2.0'
 
 # Use Rack CORS for handling Cross-Origin Resource Sharing (CORS), making cross-origin AJAX possible
-gem 'rack-cors'
+gem 'rack-cors', '>= 3.0.0'
 
 # Make http requests
 gem 'httparty'
@@ -54,10 +54,10 @@ gem 'vault'
 
 # Sidekiq - using an older version that works with redis v3.2.6 (Pre-June 2023)
 # Upgraded Sidekiq from 6.4.2 to 6.5.6, as advised (June 2023). See: https://github.com/sidekiq/sidekiq/issues/5488
-gem 'sidekiq', '~> 6.5.6'
+gem 'sidekiq', '~> 7.0.0'
 
 # Updated from 3.0.1 to 3.2.2, to match Sidekiq version upgrade (June 2023). See: https://github.com/sidekiq/sidekiq/issues/5372
-gem 'sidekiq-scheduler', '~> 3.2.2'
+gem 'sidekiq-scheduler', '~> 4.0.0'
 gem 'net-pop', '~> 0.1.2'
 
 # Shared development and test gems
@@ -65,13 +65,13 @@ group :development, :test do
   # Call 'byebug' anywhere in the code to stop execution and get a debugger console
   gem 'byebug', platforms: %i[mri mingw x64_mingw]
   # Rspec
-  gem 'rspec-rails'
+  gem 'rspec-rails', '>= 8.0.5'
   # Environment variable manager for local and testing configuration
   gem 'dotenv-rails'
 
   # Static code analyzers are ONLY defined here once
-  gem 'rubocop', require: false
-  gem 'rubocop-rails', require: false
+  gem 'rubocop', '>= 1.89.0', require: false
+  gem 'rubocop-rails', '>= 2.37.0', require: false
 end
 
 group :development do
@@ -89,7 +89,7 @@ group :test do
   gem 'shoulda-matchers'
   gem 'faker'
   gem 'database_cleaner'
-  gem 'webmock', '>= 3.25.1'
+  gem 'webmock', '>= 3.26.3'
   gem 'rspec-sidekiq'
   gem 'simplecov', require: false
   gem 'climate_control'
